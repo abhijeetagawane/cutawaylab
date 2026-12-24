@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CutawayLab: interactive, code-driven 3D mechanisms. Inspect how motion works, explore distinct components and render original educational video frames.">
+<title>CutawayLab — Motion, made visible</title>
+</head>
+<body>
+<div id="app">
+  <header class="topbar"><a class="mark" href="./" aria-label="CutawayLab home"><span class="logo">C</span><span>Cutaway<span class="accent">Lab</span><small>MECHANISM LIBRARY</small></span></a><div class="topright"><span class="pill"><i></i> LOCAL · NO API</span><span class="version">v0.1</span></div></header>
+  <div class="workspace">
+    <aside class="sidebar">
+      <p class="eyebrow">WORKBENCH / 01</p><h1>Motion,<br>made visible.</h1><p class="intro">Explore original, deterministic 3D mechanisms. Change the view or pull the parts apart.</p>
+      <div class="section-title">MECHANISMS</div><div id="mechanisms" role="group" aria-label="Choose a mechanism"></div>
+      <div class="equation"><small>HOW IT WORKS</small><strong id="formula"></strong><span id="terms"></span><p id="description"></p></div>
+    </aside>
+    <main class="main">
+      <section class="stage" id="stage" aria-label="Animated 3D mechanism">
+        <div class="stage-heading"><span id="short" class="eyebrow"></span><h2 id="title"></h2><span class="sub">SCHEMATIC · EDUCATIONAL MODEL</span></div>
+        <div id="viewport"></div><div class="render-note"><span class="eyebrow">MOTION RELATION</span><strong id="renderFormula"></strong><span id="renderTerms"></span><div id="renderMetrics"></div></div>
+        <div class="stage-bottom"><div class="legend"><span><i class="cyan"></i> Drive / moving part</span><span><i class="amber"></i> Driven / linkage</span><span><i class="silver"></i> Support / shaft</span></div><span id="timeLabel">00.00 s</span></div>
+      </section>
+      <div id="metrics" class="metrics"></div>
+      <section class="controls" aria-label="Animation controls">
+        <div class="transport"><button id="play" class="primary" aria-label="Pause animation">❚❚</button><button id="reset" aria-label="Reset animation">↺</button><input id="time" aria-label="Timeline position" type="range" min="0" max="8" step=".01" value="0"><button id="snapshot">Save PNG</button></div>
+        <div class="parameters">
+          <label>Speed <strong id="speedLabel">1.00×</strong><input id="speed" type="range" min=".25" max="2" step=".25" value="1"></label>
+          <label>Explode <strong id="explodeLabel">0%</strong><input id="explode" type="range" min="0" max="1" step=".05" value="0"></label>
+          <label>Camera<select id="view"><option value="iso">Three-quarter</option><option value="front">Front / section</option><option value="side">Oblique</option></select></label>
+          <label>Canvas<select id="aspect"><option value="free">Fit window</option><option value="16:9">Landscape 16:9</option><option value="9:16">Portrait 9:16</option></select></label>
+        </div>
+      </section>
+      <footer>Geometry is simplified, not a manufacturing model. Motion equations are documented. · Drag to orbit and scroll to zoom.</footer>
+    </main>
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body></html>
