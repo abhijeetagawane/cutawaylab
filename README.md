@@ -1,5 +1,9 @@
 # CutawayLab
 
+[**Open the interactive demo**](https://abhijeetagawane.github.io/cutawaylab/) — no installation required (WebGL-capable browser). If WebGL is unavailable on your device, explore the screenshots below instead.
+
+[![Tests](https://github.com/abhijeetagawane/cutawaylab/actions/workflows/ci.yml/badge.svg)](https://github.com/abhijeetagawane/cutawaylab/actions)
+
 **Motion, made visible.** An open source workbench for code-driven 3D educational animations. Explore real kinematic relationships in original interactive models, orbit and isolate parts, and render deterministic video frames for your own explainers.
 
 No AI video-generation subscription, external media assets, API keys, or cloud service. Render locally with Three.js, Chromium and FFmpeg. All models are procedural and fully editable. The project is deliberately a small reusable mechanism library, not a clone of a video editor or another creator's visual style.
