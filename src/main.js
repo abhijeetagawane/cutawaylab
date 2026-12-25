@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mechanisms,clamp,sceneTime} from './mechanics.js';
 import {modelFactories} from './models.js';
 import './style.css';
+import {showStaticFallback} from './fallback.js';
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
@@ -15,9 +16,9 @@ let renderer;
 try{
   renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:false});
 }catch(e){
-  vp.textContent='WebGL is unavailable. Enable hardware acceleration or use a compatible browser.';
-  throw e;
+  showStaticFallback(mechanisms,selected,renderMode);
 }
+if(renderer){
 renderer.setClearColor(0x122334);
 renderer.setPixelRatio(renderMode?1:Math.min(window.devicePixelRatio||1,2));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -146,4 +147,6 @@ if(!renderMode){
     if(playing){if(lastTime!==null)time=sceneTime(time+Math.min((now-lastTime)/1000,.1),mechanisms[selected].duration);lastTime=now;draw();}
   }
   requestAnimationFrame(tick);
+}
+
 }

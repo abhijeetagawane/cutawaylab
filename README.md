@@ -1,6 +1,6 @@
 # CutawayLab
 
-[**Open the interactive demo**](https://abhijeetagawane.github.io/cutawaylab/) — no installation required (WebGL-capable browser). If WebGL is unavailable on your device, explore the screenshots below instead.
+[**Open the interactive demo**](https://abhijeetagawane.github.io/cutawaylab/) — no installation required (WebGL-capable browser). On devices without WebGL, the workbench automatically switches to three selectable static diagrams, complete with equations and links to 3D screenshots.
 
 [![Tests](https://github.com/abhijeetagawane/cutawaylab/actions/workflows/ci.yml/badge.svg)](https://github.com/abhijeetagawane/cutawaylab/actions)
 
@@ -84,7 +84,7 @@ npm run build
 npm run test:browser
 ```
 
-Browser tests verify the actual controls, portrait aspect, visible animation change, exact same-timestamp frame repeatability on the same renderer, and multiple scenes, rather than only checking code syntax. Headless software rendering is slower than a GPU-backed browser.
+Browser tests verify the actual controls, portrait aspect, visible animation change, exact same-timestamp frame repeatability on the same renderer, and multiple scenes, rather than only checking code syntax. A second browser test disables WebGL completely, checks all three static diagrams and confirms the animation controls are hidden and the render CLI cannot silently capture static frames. Headless software rendering is slower than a GPU-backed browser.
 
 ## Contribute
 

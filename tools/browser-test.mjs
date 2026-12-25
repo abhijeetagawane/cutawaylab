@@ -42,3 +42,23 @@ await withBrowser(async(browser,url)=>{
   assert.deepEqual(errors,[]);
   console.log('Browser test passed: interactive controls, portrait framing, actual motion, repeatable frame, multiple mechanisms, no page errors.');
 });
+
+await withBrowser(async(browser,url)=>{
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(url,{waitUntil:'networkidle'});
+  await page.locator('.fallback-notice').waitFor();
+  assert.equal(await page.locator('.controls').isVisible(),false);
+  assert.equal(await page.evaluate(()=>window.cutawayLab.ready),false);
+  for(const title of ['Spur gear pair','Slider–crank linkage','Rack and pinion']){
+    await page.getByRole('button',{name:title}).click();
+    assert.equal(await page.locator('#title').textContent(),title);
+    assert.ok(await page.getByRole('img',{name:'Static schematic: '+title}).isVisible());
+  }
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  assert.deepEqual(errors,[]);
+  await page.screenshot({path:'test-output/static-mobile.png',fullPage:true});
+  const render=await browser.newPage();
+  await assert.rejects(load(render,url+'?render=1'),/WebGL unavailable/);
+  console.log('Fallback test passed: all three selectable diagrams, no dead controls, mobile layout, explicit render failure.');
+},['--disable-webgl']);

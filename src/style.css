@@ -26,3 +26,12 @@ body.render{overflow:hidden}.render .topbar,.render .sidebar,.render .metrics,.r
  .render-note #renderTerms,.render-note #renderMetrics{font-size:clamp(10px,2.1vw,22px)}
  .render .stage-bottom{font-size:clamp(8px,1.5vw,16px)}
 }
+
+.static-fallback .stage{height:clamp(340px,55vh,530px)}
+.static-fallback #viewport{display:grid;place-items:center;padding:100px 16px 42px}
+.static-fallback #viewport svg{width:min(100%,660px);height:100%;max-height:100%}
+.static-fallback .controls[hidden],.static-fallback .metrics{display:none}
+.fallback-notice{background:#223448;border:1px solid #53687d;color:#dbe8f3;padding:12px 16px;border-radius:10px;font-size:13px;line-height:1.5;margin:0 0 12px}
+.fallback-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin:16px 0}
+.fallback-links a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:540px){.static-fallback .stage{height:350px}}
